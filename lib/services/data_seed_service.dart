@@ -44,85 +44,33 @@ class DataSeedService {
   Future<void> _seedUsers() async {
     // Create admins
     await _authService.register(
-      email: 'admin@cdt.edu',
+      email: 'aseel@pmu.edu.sa',
       password: 'admin123',
-      name: 'System Administrator',
+      name: 'Aseel',
       role: UserRole.admin,
       department: 'IT Department',
       contactNumber: '+1234567890',
     );
 
-    await _authService.register(
-      email: 'admin2@cdt.edu',
-      password: 'admin123',
-      name: 'Admin User 2',
-      role: UserRole.admin,
-      department: 'Administration',
-      contactNumber: '+1234567891',
-    );
-
     // Create instructors
     await _authService.register(
-      email: 'instructor1@cdt.edu',
+      email: 'zaher.salah@pmu.edu.sa',
       password: 'instructor123',
-      name: 'Dr. Sarah Johnson',
+      name: 'Dr. Zaher salah',
       role: UserRole.instructor,
       department: 'Computer Science',
       contactNumber: '+1234567892',
     );
 
-    await _authService.register(
-      email: 'instructor2@cdt.edu',
-      password: 'instructor123',
-      name: 'Prof. Michael Chen',
-      role: UserRole.instructor,
-      department: 'Mathematics',
-      contactNumber: '+1234567893',
-    );
-
-    await _authService.register(
-      email: 'instructor3@cdt.edu',
-      password: 'instructor123',
-      name: 'Dr. Emily Williams',
-      role: UserRole.instructor,
-      department: 'Engineering',
-      contactNumber: '+1234567894',
-    );
-
     // Create students
-    final studentNames = [
-      'Alice Smith',
-      'Bob Johnson',
-      'Charlie Brown',
-      'Diana Martinez',
-      'Ethan Davis',
-      'Fiona Garcia',
-      'George Wilson',
-      'Hannah Anderson',
-      'Ian Thomas',
-      'Julia Taylor',
-      'Kevin Moore',
-      'Laura Jackson',
-      'Mark White',
-      'Nina Harris',
-      'Oliver Martin',
-      'Patricia Thompson',
-      'Quinn Garcia',
-      'Rachel Martinez',
-      'Samuel Robinson',
-      'Tina Clark',
-    ];
-
-    for (int i = 0; i < studentNames.length; i++) {
-      await _authService.register(
-        email: 'student${i + 1}@cdt.edu',
-        password: 'student123',
-        name: studentNames[i],
-        role: UserRole.student,
-        department: ['Computer Science', 'Mathematics', 'Engineering'][i % 3],
-        contactNumber: '+123456789${95 + i}',
-      );
-    }
+    await _authService.register(
+      email: 'mariam@pmu.edu.sa',
+      password: 'student123',
+      name: 'Mariam',
+      role: UserRole.student,
+      department: 'Computer Science',
+      contactNumber: '+1234567895',
+    );
   }
 
   Future<void> _seedCourses() async {
@@ -147,42 +95,6 @@ class DataSeedService {
         classroom: 'Room 102',
         maxCapacity: 25,
       ),
-      CourseModel(
-        courseCode: 'MATH201',
-        courseName: 'Calculus II',
-        department: 'Mathematics',
-        instructorId: instructors[1].id!,
-        schedule: 'Mon/Wed/Fri 1:00-2:00 PM',
-        classroom: 'Room 201',
-        maxCapacity: 35,
-      ),
-      CourseModel(
-        courseCode: 'MATH301',
-        courseName: 'Linear Algebra',
-        department: 'Mathematics',
-        instructorId: instructors[1].id!,
-        schedule: 'Tue/Thu 2:00-3:30 PM',
-        classroom: 'Room 202',
-        maxCapacity: 28,
-      ),
-      CourseModel(
-        courseCode: 'ENG101',
-        courseName: 'Introduction to Engineering',
-        department: 'Engineering',
-        instructorId: instructors[2].id!,
-        schedule: 'Mon/Wed 3:00-4:30 PM',
-        classroom: 'Room 301',
-        maxCapacity: 32,
-      ),
-      CourseModel(
-        courseCode: 'ENG202',
-        courseName: 'Circuit Analysis',
-        department: 'Engineering',
-        instructorId: instructors[2].id!,
-        schedule: 'Tue/Thu 9:30-11:00 AM',
-        classroom: 'Room 302',
-        maxCapacity: 26,
-      ),
     ];
 
     for (var course in courses) {
@@ -191,14 +103,7 @@ class DataSeedService {
   }
 
   Future<void> _seedSensors() async {
-    final classrooms = [
-      'Room 101',
-      'Room 102',
-      'Room 201',
-      'Room 202',
-      'Room 301',
-      'Room 302',
-    ];
+    final classrooms = ['Room 101', 'Room 102'];
 
     int sensorCount = 1;
     for (var classroom in classrooms) {
